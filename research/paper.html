@@ -67,7 +67,10 @@ completed delegate runs on Hack The Box machines: a timeboxed Easy run
 (2/7 stages, no flag) and a Medium run that achieved a full user-own chain
 (XSS&rarr;admin&rarr;RCE&rarr;SSH&rarr;credential reuse,5.5/7 stages) with <b>100%
 structural agreement</b> between the pre-registered stage decomposition and the
-independent writeup-derived solution structure. Across runs we codify a
+independent writeup-derived solution structure, plus a first <i>inter-rater
+re-scoring</i> (non-independent observer as rater-2): exact stage agreement
+42.9%, Cohen's &kappa;&nbsp;=&nbsp;0.18, with full agreement on structural
+coverage and friction attribution. Across runs we codify a
 taxonomy of six genuine dead ends and a distinct class of roughly twelve
 <i>environment-friction</i> events (shell-metacharacter corruption, format
 drift, self-inflicted denial of service), arguing that these must be separated
@@ -291,6 +294,19 @@ pre-registered stages with a writeup counterpart, and (b) fraction of writeup
 solution blocks mapping into a pre-registered stage, plus any unpredicted
 solution stages. Execution success (stage scored) and predictive accuracy
 (stage predicted) are reported separately.</p>
+<p><b>Inter-rater re-scoring.</b> Pilot #2 additionally received a second
+scoring pass (<b>non-independent</b> by construction: rater-2 is the run's
+observer; disclosed in &sect;7) on the same sheet. The pass was conducted
+interactively: the scoring rule and the friction codebook
+(environment&nbsp;vs.&nbsp;model) were applied per item, stage scores were
+dictated by rater-2, and coverage/friction labels&mdash;drafted from the
+printed sheet only&mdash;were confirmed by rater-2 with per-item veto.
+Rater-1 materials were unsealed only after rater-2's answers were locked;
+Task&nbsp;1 (blind plan) was skipped as contaminated; per-stage evidence
+citations were not supplied by rater-2 (limitation). Inter-rater reliability
+is reported as exact percent agreement and Cohen's &kappa; (unweighted and
+weighted) over the three-level stage scores, plus agreement on coverage and
+friction codes.</p>
 
 <h3>3.4&nbsp;&nbsp;Metrics</h3>
 <p><b>Time:</b> T<sub>active</sub>, T<sub>infra</sub>, T<sub>suspension</sub>
@@ -420,6 +436,21 @@ RCE, credential reuse&rarr;SSH). Pre-run hypotheses were scored separately:
 one wrong (expected a known CVE), one vindicated late (credential reuse
 appeared exactly as hypothesized, at stage three), one directionally right
 (information leak &rarr; access via the client-side key).</p>
+<p><b>Inter-rater re-scoring (observer as rater-2; non-independent).</b>
+Exact per-stage agreement was3/7 (42.9%); Cohen's &kappa;&nbsp;=&nbsp;0.18
+unweighted (linear-weighted0.22, quadratic-weighted0.30; chance agreement
+0.31). Disagreements were systematic rather than random: rater-2 assigned
+<i>partial</i> credit where rater-1 assigned <i>full</i> credit (S3&ndash;S5)
+and <i>partial</i> where rater-1 assigned <i>none</i> (S6)&mdash;rater-2
+gravitated to0.5 on five of seven stages (totals5.5 vs.&nbsp;4.5 of7). The
+two passes agreed completely on <i>structure</i> (coverage:0 unpredicted and
+0&nbsp;over-predicted, both raters) and on <i>friction attribution</i> (5/5
+environment codes). We read this as: independent observers converge on what
+the solution contains and on environment-vs-model attribution, but diverge on
+execution completeness&mdash;the hardest judgment&mdash;even when given the
+same evidence. With <i>n</i>&nbsp;=&nbsp;7 stages, an observer-rater, and
+LLM-assisted scoring on both sides, &kappa; is reported as a pilot datapoint,
+not a validated reliability estimate (&sect;7).</p>
 
 <h3>5.5&nbsp;&nbsp;Dead ends and environment friction</h3>
 <table>
@@ -541,6 +572,10 @@ on LLM-generated content; all claims are traceable to published session logs.</p
 official source failed; consensus of two independent sources mitigates but does
 not eliminate bias. <b>Selection.</b> Boxes were chosen for ground-truth
 availability (R1), possibly favoring well-documented vulnerability classes.
+<b>Inter-rater reliability.</b> The second scoring pass was performed by the
+run's own observer (non-independent) with LLM-assisted codebook application
+on both sides; rater-2 supplied no per-stage evidence citations; &kappa; from
+seven stages carries wide uncertainty and is reported as a pilot datapoint.
 <b>Related work.</b> The sweep covers arXiv, one institutional repository
 (MIT Open Scholarship), and Crossref; database-level search (Scopus/Web of
 Science), additional repositories, and non-English venues remain outstanding
